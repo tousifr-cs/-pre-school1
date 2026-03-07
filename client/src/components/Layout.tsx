@@ -1,8 +1,26 @@
 import { ReactNode } from "react";
 import { Link } from "wouter";
+import { useTheme } from "next-themes";
 import { useAuth } from "@/hooks/use-auth";
-import { GraduationCap, LogOut, Settings, LayoutDashboard } from "lucide-react";
+import { GraduationCap, LogOut, Settings, LayoutDashboard, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="text-muted-foreground hover:text-foreground hover:bg-muted"
+    >
+      <Sun className="w-5 h-5 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
+      <Moon className="absolute w-5 h-5 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
+      <span className="sr-only">Toggle theme</span>
+    </Button>
+  );
+}
 
 export function Layout({ children }: { children: ReactNode }) {
   const { user, isAuthenticated, logout } = useAuth();
@@ -30,6 +48,8 @@ export function Layout({ children }: { children: ReactNode }) {
                 
                 <div className="h-6 w-px bg-border mx-2 hidden md:block" />
                 
+                <ThemeToggle />
+
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-medium hidden sm:block">
                     {user?.firstName || user?.email || 'Parent'}
@@ -40,9 +60,12 @@ export function Layout({ children }: { children: ReactNode }) {
                 </div>
               </>
             ) : (
-              <a href="/api/login" className="px-6 py-2.5 rounded-full font-bold bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:shadow-lg hover:-translate-y-0.5 transition-all">
-                Sign In
-              </a>
+              <div className="flex items-center gap-3">
+                <ThemeToggle />
+                <Link href="/auth" className="px-6 py-2.5 rounded-full font-bold bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                  Sign In
+                </Link>
+              </div>
             )}
           </nav>
         </div>
