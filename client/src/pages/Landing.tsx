@@ -1,6 +1,6 @@
 import { Layout } from "@/components/Layout";
 import { useAuth } from "@/hooks/use-auth";
-import { Redirect } from "wouter";
+import { Link, Redirect } from "wouter";
 import { Play, Sparkles, Shield, Trophy } from "lucide-react";
 
 export default function Landing() {
@@ -35,12 +35,12 @@ export default function Landing() {
             A safe, ad-free environment where your little ones can explore, create, and grow through interactive modules designed by early education experts.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <a 
-              href="/api/login" 
+            <Link 
+              href="/auth" 
               className="px-8 py-4 rounded-full font-bold text-lg bg-primary text-primary-foreground shadow-xl shadow-primary/30 hover:shadow-2xl hover:bg-primary/90 hover:-translate-y-1 transition-all text-center flex items-center justify-center gap-2"
             >
               Get Started Free <Play className="w-5 h-5 fill-current" />
-            </a>
+            </Link>
           </div>
         </div>
 

@@ -60,7 +60,7 @@ export function AppLayout({ children }: AppLayoutProps) {
           )}
           {!user && (
             <Button asChild className="rounded-full shadow-md shadow-primary/20">
-              <a href="/api/login">Log In</a>
+              <a href="/auth">Log In</a>
             </Button>
           )}
         </div>

@@ -49,7 +49,7 @@ export default function AdminDashboard() {
   }
 
   if (!isAuthenticated) {
-    return <Redirect to="/api/login" />;
+    return <Redirect to="/auth" />;
   }
 
   const onSubmit = (data: z.infer<typeof moduleSchema>) => {

@@ -50,7 +50,7 @@ export default function ParentDashboard() {
   }
 
   if (!isAuthenticated) {
-    return <Redirect to="/api/login" />;
+    return <Redirect to="/auth" />;
   }
 
   const onSubmit = (data: z.infer<typeof childFormSchema>) => {
